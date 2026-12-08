@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>庄 · 版图 | 小庄哥专属行记</title>
+  <meta name="description" content="小庄哥专属高定差旅、全球商业版图、招财签与尊享酒局" />
+
+  <!-- PWA & iOS Standalone Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="庄 · 版图" />
+  <meta name="theme-color" content="#070D19" />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./assets/apple-touch-icon.png" />
+
+  <!-- Fonts: System serif/sans first, enhanced smoothly when online -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css?v=14" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+  </div>
+
+  <div class="app-shell">
+    <div class="phone-frame" id="phone-frame">
+      <!-- 顶部常驻栏 -->
+      <header class="top-bar">
+        <div class="brand-left">
+          <button
+            type="button"
+            class="seal-btn seal-btn--avatar"
+            id="zhuang-seal-btn"
+            aria-label="小庄哥专属形象"
+          >
+            <span class="seal-aura" aria-hidden="true"></span>
+            <img
+              src="./assets/avatar-zhuang.jpg"
+              alt="小庄哥"
+              class="seal-img seal-img--avatar"
+              onload="this.parentElement.classList.add('has-custom-seal')"
+              onerror="this.remove()"
+            />
+            <span class="seal-fallback" aria-hidden="true">
+              <span class="seal-inner-frame">
+                <span class="seal-char">庄</span>
+              </span>
+            </span>
+          </button>
+
+          <div class="brand-text">
+            <h1 class="brand-title">庄 · 版图</h1>
+            <p class="brand-subtitle">小庄哥专属行记</p>
+          </div>
+        </div>
+
+        <div class="brand-badge" aria-label="黑卡行记标识">
+          <span class="badge-dot"></span>
+          <span>BLACK · 2026</span>
+        </div>
+      </header>
+
+      <!-- 深夜信号区战术提醒（01:30-05:30 自动出现或隐藏面板预览开启） -->
+      <div
+        class="signal-banner"
+        id="signal-zone-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <div class="signal-banner-content">
+          <span class="signal-pulse" aria-hidden="true"></span>
+          <p class="signal-text">
+            ⚠️ 信号区正在缩小 · 小庄哥，别熬了，快快休息啦！
+          </p>
+        </div>
+        <button
+          type="button"
+          class="signal-dismiss"
+          id="signal-dismiss-btn"
+          aria-label="关闭提醒"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- 主内容滚动视口 -->
+      <main class="tab-viewport" id="tab-viewport">
+        <!-- ===================== TAB 1: 版图 ===================== -->
+        <section class="tab-panel is-active" id="view-atlas" aria-label="商业版图">
+          <!-- 数据看板 -->
+          <div class="kpi-strip">
+            <article class="glass-card kpi-card">
+              <span class="kpi-label">已点亮版图</span>
+              <strong class="kpi-value tabular" id="kpi-city-count">10 城</strong>
+            </article>
+            <article class="glass-card kpi-card kpi-card--wide">
+              <span class="kpi-label">跨国足迹</span>
+              <strong class="kpi-value kpi-value--countries" id="kpi-countries">中 · 马 · 泰</strong>
+            </article>
+            <article class="glass-card kpi-card">
+              <span class="kpi-label">估算商旅里程</span>
+              <strong class="kpi-value tabular" id="kpi-distance">21,580 km</strong>
+            </article>
+          </div>
+
+          <!-- 发光航线地图卡片 -->
+          <section class="glass-card map-card">
+            <div class="card-head map-card-head">
+              <div>
+                <h2 class="card-title" id="map-card-title">全球商业航线网</h2>
+                <p class="card-sub" id="map-card-sub">潮州制造 · 广州营销 · 双核辐射亚太与全球</p>
+              </div>
+              <span class="dual-hq-pill">双核大本营</span>
+            </div>
+
+            <div class="zoom-presets zoom-presets--bar" role="group" aria-label="地图视角切换">
+              <button type="button" class="preset-btn is-active" data-preset="all">东亚·南洋</button>
+              <button type="button" class="preset-btn" data-preset="china">华南·沪杭</button>
+              <button type="button" class="preset-btn" data-preset="sea">新马泰</button>
+              <button type="button" class="preset-btn preset-btn--global" data-preset="global" id="global-view-btn">
+                <svg class="preset-globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.6 9h16.8M3.6 15h16.8" />
+                  <path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18" />
+                </svg>
+                <span>全球视野</span>
+              </button>
+            </div>
+
+            <div class="atlas-stage" id="atlas-stage">
+              <svg
+                id="atlas-svg"
+                class="atlas-svg"
+                viewBox="2719.5 621.7 420 571"
+                preserveAspectRatio="xMidYMid meet"
+                role="img"
+                aria-label="小庄哥商业航线矢量地图"
+              >
+                <defs>
+                  <radialGradient id="oceanGlow" cx="50%" cy="46%" r="60%">
+                    <stop offset="0%" stop-color="#142648" stop-opacity="0.65" />
+                    <stop offset="100%" stop-color="#060B16" stop-opacity="0" />
+                  </radialGradient>
+                  <linearGradient id="landFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#16284A" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#0B1529" stop-opacity="0.95" />
+                  </linearGradient>
+                  <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#F3DC9B" stop-opacity="0.95" />
+                    <stop offset="55%" stop-color="#D8B36A" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#F3DC9B" stop-opacity="0.95" />
+                  </linearGradient>
+                  <filter id="goldGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur id="gold-glow-blur" stdDeviation="2.6" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <rect x="0" y="0" width="3696" height="1822" fill="url(#oceanGlow)" />
+                <g id="atlas-viewport-group">
+                  <g id="atlas-grid-layer"></g>
+                  <g id="atlas-land-layer"></g>
+                  <g id="atlas-border-layer"></g>
+                  <g id="atlas-arc-layer"></g>
+                  <g id="atlas-city-layer"></g>
+                </g>
+              </svg>
+
+              <!-- 缩放微控 -->
+              <div class="map-zoom-controls" aria-label="缩放控制">
+                <button type="button" class="zoom-icon-btn" id="map-zoom-in" aria-label="放大地图">+</button>
+                <button type="button" class="zoom-icon-btn" id="map-zoom-out" aria-label="缩小地图">−</button>
+                <button type="button" class="zoom-icon-btn zoom-icon-btn--text" id="map-zoom-reset" aria-label="重置地图">复位</button>
+              </div>
+
+              <!-- 选中城市浮标信息 -->
+              <div class="city-hud" id="city-hud" hidden>
+                <div class="city-hud-main">
+                  <div class="city-hud-title-row">
+                    <span class="city-hud-name" id="city-hud-name">潮州</span>
+                    <span class="city-hud-tag" id="city-hud-tag">制造大本营</span>
+                  </div>
+                  <p class="city-hud-meta" id="city-hud-meta">制造基地 · 0 km</p>
+                </div>
+                <button type="button" class="city-hud-close" id="city-hud-close" aria-label="关闭城市卡">×</button>
+              </div>
+            </div>
+
+            <div class="map-footer-cta">
+              <button type="button" class="btn-gold-primary" id="open-report-btn">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+                  <path d="M12 4v11" />
+                  <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+                </svg>
+                <span>生成出差战报</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 可扩展城市矩阵 -->
+          <section class="glass-card cities-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">点亮全球商业版图</h2>
+                <p class="card-sub">点击城市一键点亮或熄灭，远途自动切换全球视野</p>
+              </div>
+              <span class="pill-count" id="expand-lit-badge">双核 10 城已守护</span>
+            </div>
+
+            <div class="city-group">
+              <div class="group-label-row">
+                <h3 class="group-label">非洲热门商贸枢纽</h3>
+                <span class="group-tag-gold">AFRICA · 新拓热土</span>
+              </div>
+              <div class="city-chips" id="expandable-africa-chips"></div>
+            </div>
+
+            <div class="city-group">
+              <h3 class="group-label">中东 · 欧美 · 日韩澳全球商埠</h3>
+              <div class="city-chips" id="expandable-global-chips"></div>
+            </div>
+
+            <div class="city-group">
+              <h3 class="group-label">亚太核心商旅枢纽</h3>
+              <div class="city-chips" id="expandable-asia-chips"></div>
+            </div>
+
+            <form class="custom-city-form" id="custom-city-form">
+              <div class="custom-city-input-row">
+                <input
+                  type="text"
+                  id="custom-city-input"
+                  class="luxury-input"
+                  placeholder="输入任意城市/国家（如：拉各斯、肯尼亚、阿布扎比）"
+                  maxlength="24"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-gold-outline" id="custom-city-submit">点亮</button>
+              </div>
+              <div class="custom-region-row">
+                <label class="region-select-label" for="custom-city-region">所属区域</label>
+                <select id="custom-city-region" class="luxury-select luxury-select--region" aria-label="所属区域">
+                  <option value="auto">智能定位（优先词典 / 联网）</option>
+                  <option value="africa">非洲</option>
+                  <option value="middle_east">中东</option>
+                  <option value="sea">东南亚</option>
+                  <option value="china">中国</option>
+                  <option value="europe">欧洲</option>
+                  <option value="americas">美洲</option>
+                  <option value="oceania">大洋洲</option>
+                </select>
+              </div>
+            </form>
+
+            <!-- 离线/未检索到时的一键区域落点兜底条 -->
+            <div class="region-fallback-bar" id="custom-region-fallback" hidden>
+              <p class="region-fallback-tip" id="region-fallback-tip">请选择所属区域以精准落点：</p>
+              <div class="region-fallback-pills" id="region-fallback-pills"></div>
+            </div>
+
+            <div class="city-group" id="custom-city-group" hidden>
+              <h3 class="group-label">自定义已点亮</h3>
+              <div class="city-chips" id="custom-city-chips"></div>
+            </div>
+
+            <div class="city-group">
+              <h3 class="group-label">双核大本营与核心保障版图（常驻点亮）</h3>
+              <div class="city-chips city-chips--core" id="core-city-chips"></div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ===================== TAB 2: 差旅 ===================== -->
+        <section class="tab-panel" id="view-travel" aria-label="差旅工具" hidden>
+          <!-- 三地实时时钟 -->
+          <section class="glass-card clocks-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">三地实时商务时区</h2>
+                <p class="card-sub">点击第三格可切换非洲 / 中东 / 欧美时区</p>
+              </div>
+              <span class="live-dot-badge">LIVE</span>
+            </div>
+
+            <div class="clocks-grid" id="clocks-grid">
+              <article class="clock-tile" data-tz="Asia/Shanghai">
+                <div class="clock-top">
+                  <span class="clock-city">广州</span>
+                  <span class="clock-gmt">GMT+8</span>
+                </div>
+                <div class="clock-time tabular" id="clock-time-cn">--:--:--</div>
+                <div class="clock-date" id="clock-date-cn">--月--日</div>
+              </article>
+
+              <article class="clock-tile" data-tz="Asia/Bangkok">
+                <div class="clock-top">
+                  <span class="clock-city">曼谷</span>
+                  <span class="clock-gmt">GMT+7</span>
+                </div>
+                <div class="clock-time tabular" id="clock-time-th">--:--:--</div>
+                <div class="clock-date" id="clock-date-th">--月--日</div>
+              </article>
+
+              <article
+                class="clock-tile clock-tile--switchable"
+                id="clock-tile-intl"
+                role="button"
+                tabindex="0"
+                title="点击切换国际时区"
+              >
+                <div class="clock-top">
+                  <span class="clock-city" id="clock-city-intl">迪拜 ⇄</span>
+                  <span class="clock-gmt" id="clock-gmt-intl">GMT+4</span>
+                </div>
+                <div class="clock-time tabular" id="clock-time-intl">--:--:--</div>
+                <div class="clock-date" id="clock-date-intl">--月--日</div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 东南亚极速汇率换算器 -->
+          <section class="glass-card fx-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">跨境极速汇率</h2>
+                <p class="card-sub" id="fx-status-text">参考汇率 · 离线可用</p>
+              </div>
+              <button type="button" class="icon-pill-btn" id="fx-refresh-btn" aria-label="刷新汇率">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                  <path d="M21 3v6h-6" />
+                </svg>
+                <span>校准</span>
+              </button>
+            </div>
+
+            <div class="fx-quick-bar" role="group" aria-label="快捷金额">
+              <span class="fx-quick-label">快捷输入</span>
+              <div class="fx-quick-chips">
+                <button type="button" class="quick-amt-btn" data-amt="100">100</button>
+                <button type="button" class="quick-amt-btn" data-amt="1000">1,000</button>
+                <button type="button" class="quick-amt-btn" data-amt="10000">10,000</button>
+                <button type="button" class="quick-amt-btn" data-amt="50000">50,000</button>
+              </div>
+            </div>
+
+            <div class="fx-list" id="fx-list">
+              <!-- 由 JS 渲染 CNY / MYR / THB / USD 四币种输入行 -->
+            </div>
+
+            <p class="fx-cross-line tabular" id="fx-cross-line">
+              1 CNY ≈ 0.615 MYR · 4.78 THB · 0.138 USD
+            </p>
+          </section>
+
+          <!-- 跳伞前物资检查 -->
+          <section class="glass-card checklist-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">起飞前物资检查 · 满配清单</h2>
+                <p class="card-sub">公私兼备，落机即开局</p>
+              </div>
+              <div class="checklist-actions-head">
+                <span class="progress-badge tabular" id="packing-progress-text">0 / 8</span>
+                <button type="button" class="text-action-btn" id="packing-reset-btn">一键重置</button>
+              </div>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="packing-progress-bar" style="width: 0%"></div>
+            </div>
+
+            <div class="full-gear-banner" id="full-gear-banner" hidden>
+              <span class="full-gear-spark" aria-hidden="true">✦</span>
+              <span>满配就绪，准时起飞 · 祝小庄哥一路顺风</span>
+              <span class="full-gear-spark" aria-hidden="true">✦</span>
+            </div>
+
+            <div class="packing-groups" id="packing-groups">
+              <!-- 由 JS 渲染商务差旅 & 战术外设两组 -->
+            </div>
+
+            <form class="add-item-form" id="add-packing-form">
+              <input
+                type="text"
+                id="new-packing-input"
+                class="luxury-input"
+                placeholder="补充物资（领带 / 胃药）"
+                maxlength="24"
+                autocomplete="off"
+              />
+              <select id="new-packing-group" class="luxury-select" aria-label="选择物资分组">
+                <option value="business">商务</option>
+                <option value="tactical">外设</option>
+              </select>
+              <button type="submit" class="btn-gold-outline">添加</button>
+            </form>
+          </section>
+
+          <!-- 行程随手记（轻量差旅临时便签） -->
+          <section class="glass-card trip-notes-card" aria-label="行程随手记">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">行程随手记</h2>
+                <p class="card-sub">酒店房号、临时约见、返程伴手礼随手记</p>
+              </div>
+              <div class="checklist-actions-head">
+                <span class="progress-badge tabular" id="trip-notes-count">0 条</span>
+                <button type="button" class="text-action-btn" id="trip-notes-clear-done">清已完成</button>
+              </div>
+            </div>
+
+            <form class="trip-note-form" id="trip-note-form">
+              <input
+                type="text"
+                id="trip-note-input"
+                class="luxury-input"
+                placeholder="随手记：房号 / 客户时间 / 带伴手礼…"
+                maxlength="60"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-gold-outline">记一笔</button>
+            </form>
+
+            <ul class="trip-notes-list" id="trip-notes-list">
+              <!-- 由 JS 渲染临时便签 -->
+            </ul>
+
+            <p class="trip-notes-hint">仅存本机临时便签 · 重要商业资料请留存手机系统备忘录</p>
+          </section>
+        </section>
+
+        <!-- ===================== TAB 3: 招财签 ===================== -->
+        <section class="tab-panel" id="view-fortune" aria-label="招财签" hidden>
+          <section class="glass-card fortune-stage-card">
+            <div class="fortune-head">
+              <p class="fortune-kicker">TEOCHEW · 潮汕礼敬</p>
+              <h2 class="fortune-main-title">老爷保号 · 每日商战吉签</h2>
+              <p class="fortune-sub">诚心一摇，今日生意顺水顺风、万事得利</p>
+            </div>
+
+            <!-- 午夜蓝金浮雕签筒 -->
+            <div class="cylinder-stage">
+              <div class="cylinder-halo" aria-hidden="true"></div>
+              <div class="fortune-cylinder" id="fortune-cylinder" aria-hidden="true">
+                <div class="sticks-bundle">
+                  <span class="fortune-stick s1"></span>
+                  <span class="fortune-stick s2"></span>
+                  <span class="fortune-stick s3"></span>
+                  <span class="fortune-stick s4"></span>
+                  <span class="fortune-stick s5"></span>
+                  <span class="fortune-stick s6"></span>
+                  <span class="fortune-stick s7"></span>
+                </div>
+                <div class="cylinder-rim"></div>
+                <div class="cylinder-body">
+                  <div class="cylinder-emblem">
+                    <span>財</span>
+                  </div>
+                  <div class="cylinder-band"></div>
+                </div>
+                <div class="cylinder-base"></div>
+              </div>
+            </div>
+
+            <div class="fortune-cta-row">
+              <button type="button" class="btn-gold-primary" id="draw-fortune-btn">
+                <span id="draw-fortune-label">诚心摇签</span>
+              </button>
+              <button type="button" class="btn-gold-outline" id="share-fortune-btn" hidden>
+                分享好意头
+              </button>
+            </div>
+          </section>
+
+          <!-- 签文卡片 -->
+          <section class="glass-card fortune-slip-card" id="fortune-slip-card" hidden>
+            <div class="slip-inner-border">
+              <div class="slip-header">
+                <span class="slip-number" id="slip-number">第〇一签</span>
+                <span class="slip-level" id="slip-level">上上签</span>
+              </div>
+
+              <h3 class="slip-title" id="slip-title">紫气东来 · 大单必成</h3>
+
+              <div class="slip-poem" id="slip-poem">
+                <p>晨钟初响出韩江，万里鹏程锦绣张。</p>
+                <p>紫气迎风开盛局，一诺千金入库仓。</p>
+              </div>
+
+              <p class="slip-meaning" id="slip-meaning"></p>
+
+              <div class="slip-yiji">
+                <div class="yiji-box yiji-box--yi">
+                  <span class="yiji-badge">宜</span>
+                  <p id="slip-yi"></p>
+                </div>
+                <div class="yiji-box yiji-box--ji">
+                  <span class="yiji-badge yiji-badge--muted">忌</span>
+                  <p id="slip-ji"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ===================== TAB 4: 酒局 ===================== -->
+        <section class="tab-panel" id="view-banquet" aria-label="尊享酒局" hidden>
+          <!-- 酒局顶部水印与玩法切换胶囊 -->
+          <section class="glass-card banquet-hero-card">
+            <div class="banquet-top-row">
+              <div>
+                <p class="banquet-kicker">ZHUANG · PRIVATE LOUNGE</p>
+                <h2 class="banquet-title">午夜尊享酒局</h2>
+                <p class="banquet-watermark">小庄哥专属局 · 零广告高定版</p>
+              </div>
+              <button
+                type="button"
+                class="sound-toggle-btn"
+                id="banquet-sound-btn"
+                aria-pressed="false"
+                aria-label="切换音效开关"
+              >
+                <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+                  <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round" />
+                  <path d="M18.5 6a8.5 8.5 0 0 1 0 12" stroke-linecap="round" />
+                </svg>
+                <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+                  <path d="m16 9 5 6M21 9l-5 6" stroke-linecap="round" />
+                </svg>
+                <span id="banquet-sound-label">音效开</span>
+              </button>
+            </div>
+
+            <div class="banquet-mode-switch" role="tablist" aria-label="酒局玩法选择">
+              <button
+                type="button"
+                class="banquet-mode-btn is-active"
+                id="mode-btn-dice"
+                data-banquet-mode="dice"
+                role="tab"
+                aria-selected="true"
+              >
+                黑金大话骰盅
+              </button>
+              <button
+                type="button"
+                class="banquet-mode-btn"
+                id="mode-btn-wheel"
+                data-banquet-mode="wheel"
+                role="tab"
+                aria-selected="false"
+              >
+                流沙金命运转盘
+              </button>
+            </div>
+          </section>
+
+          <!-- 玩法 A：黑金大话骰盅 -->
+          <div class="banquet-mode-panel" id="banquet-dice-panel">
+            <section class="glass-card dice-stage-card">
+              <div class="dice-stage-head">
+                <span class="dice-state-pill" id="dice-state-badge">准备就绪 · 点击摇盅开局</span>
+                <button type="button" class="motion-pill-btn" id="dice-motion-btn" aria-pressed="false">
+                  <span>摇一摇感应</span>
+                </button>
+              </div>
+
+              <!-- 骰盅与 5 颗立体骰子舞台 -->
+              <div class="dice-arena" id="dice-arena">
+                <div class="dice-felt-halo" aria-hidden="true"></div>
+
+                <!-- 5 颗高质感流沙金/象牙白立体骰子 -->
+                <div class="dice-tray" id="dice-tray" aria-label="五颗大话骰子"></div>
+
+                <!-- 午夜蓝金「庄」字浮雕骰盅盖（防偷看） -->
+                <div class="dice-cup-lid is-covered" id="dice-cup-lid" aria-hidden="true">
+                  <div class="cup-crown-ring"></div>
+                  <div class="cup-body-shell">
+                    <div class="cup-seal-medallion">
+                      <span>庄</span>
+                    </div>
+                    <p class="cup-lid-hint">盖盅保密中 · 按住偷看点数</p>
+                  </div>
+                  <div class="cup-base-rim"></div>
+                </div>
+              </div>
+
+              <!-- 自动点数统计条（仅偷看或亮底时显示） -->
+              <div class="dice-summary-bar" id="dice-summary-bar" aria-live="polite">
+                <span class="dice-summary-locked">🔒 点数已封存，按住「按住偷看」查验底牌</span>
+              </div>
+
+              <!-- 核心交互按钮 -->
+              <div class="dice-action-pair">
+                <button type="button" class="btn-gold-outline dice-peek-btn" id="dice-peek-btn">
+                  按住偷看
+                </button>
+                <button type="button" class="btn-gold-outline dice-reveal-btn" id="dice-reveal-btn">
+                  一键亮底
+                </button>
+              </div>
+
+              <button type="button" class="btn-gold-primary dice-roll-btn" id="dice-roll-btn">
+                <span id="dice-roll-label">摇动骰盅</span>
+              </button>
+            </section>
+          </div>
+
+          <!-- 玩法 B：流沙金命运转盘 -->
+          <div class="banquet-mode-panel" id="banquet-wheel-panel" hidden>
+            <section class="glass-card wheel-stage-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">流沙金命运转盘</h3>
+                  <p class="card-sub">轻点中心「庄」字金印开转，落定即执行</p>
+                </div>
+                <span class="pill-count" id="wheel-count-badge">8 项指令</span>
+              </div>
+
+              <div class="wheel-stage" id="wheel-stage">
+                <div class="wheel-pointer" id="wheel-pointer" aria-hidden="true">
+                  <svg viewBox="0 0 36 44" fill="none">
+                    <path
+                      d="M18 42 5 15C3.5 11.8 5.2 7.5 8.5 5.4A16 16 0 0 1 18 2a16 16 0 0 1 9.5 3.4c3.3 2.1 5 6.4 3.5 9.6L18 42Z"
+                      fill="url(#pointerGold)"
+                      stroke="#070D19"
+                      stroke-width="2"
+                    />
+                    <circle cx="18" cy="14" r="4" fill="#070D19" stroke="#FFF4D6" stroke-width="1.2" />
+                    <defs>
+                      <linearGradient id="pointerGold" x1="6" y1="2" x2="30" y2="40">
+                        <stop offset="0%" stop-color="#FFF2CC" />
+                        <stop offset="50%" stop-color="#D8B36A" />
+                        <stop offset="100%" stop-color="#9E762F" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+
+                <div class="wheel-canvas-wrap">
+                  <canvas id="wheel-canvas" width="640" height="640" aria-label="流沙金命运转盘"></canvas>
+                  <button
+                    type="button"
+                    class="wheel-center-btn"
+                    id="wheel-spin-btn"
+                    aria-label="启动命运转盘"
+                  >
+                    <span class="wheel-center-ring"></span>
+                    <span class="wheel-center-char">庄</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 转盘落定霸气结果卡 -->
+              <div class="wheel-result-card" id="wheel-result-card" hidden>
+                <span class="wheel-result-kicker">BANQUET VERDICT · 命运落定</span>
+                <strong class="wheel-result-text" id="wheel-result-text">全场干一杯</strong>
+                <p class="wheel-result-sub" id="wheel-result-sub">庄家气场已就位 · 举杯尽兴，点到为止</p>
+                <button type="button" class="btn-gold-outline wheel-again-btn" id="wheel-again-btn">
+                  再来一轮
+                </button>
+              </div>
+            </section>
+
+            <!-- 转盘选项自定义管理 -->
+            <section class="glass-card wheel-editor-card">
+              <div class="card-head">
+                <div>
+                  <h3 class="card-title">转盘指令定制</h3>
+                  <p class="card-sub">支持现场增删改，自动保存本地</p>
+                </div>
+                <button type="button" class="text-action-btn" id="wheel-reset-btn">恢复默认</button>
+              </div>
+
+              <div class="wheel-options-list" id="wheel-options-list"></div>
+
+              <form class="wheel-add-form" id="wheel-add-form">
+                <input
+                  type="text"
+                  id="wheel-new-input"
+                  class="luxury-input"
+                  placeholder="新增指令（如：以茶代酒敬一杯）"
+                  maxlength="12"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-gold-outline">添加</button>
+              </form>
+            </section>
+          </div>
+
+          <p class="banquet-footnote">小酌助兴，大局为重 · 记得多喝温水</p>
+        </section>
+      </main>
+
+      <!-- 底部极简 4 Tab 均分导航 -->
+      <nav class="bottom-nav" aria-label="主导航">
+        <button type="button" class="nav-tab is-active" data-tab="atlas" aria-controls="view-atlas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8" />
+            <path d="M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" />
+          </svg>
+          <span>版图</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="travel" aria-controls="view-travel">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3.2 2" />
+          </svg>
+          <span>差旅</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="fortune" aria-controls="view-fortune">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M8 8h8l-1 12H9L8 8Z" />
+            <path d="M10 8V4.5M12 8V3.5M14 8V5" />
+            <path d="M7 20h10" />
+          </svg>
+          <span>招财签</span>
+        </button>
+
+        <button type="button" class="nav-tab" data-tab="banquet" aria-controls="view-banquet">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M8 3h8l-1.1 7.2a3.9 3.9 0 0 1-5.8 0L8 3Z" stroke-linejoin="round" />
+            <path d="M12 11.5V19" stroke-linecap="round" />
+            <path d="M8.5 19.5h7" stroke-linecap="round" />
+            <path d="M9 6.5h6" stroke-linecap="round" opacity="0.7" />
+          </svg>
+          <span>酒局</span>
+        </button>
+      </nav>
+
+      <!-- ===================== 模态框 1: 出差战报生成 ===================== -->
+      <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-label="出差战报预览" hidden>
+        <div class="modal-sheet report-sheet">
+          <div class="modal-top">
+            <h2 class="modal-title">小庄哥 · 商途战报</h2>
+            <button type="button" class="modal-close-btn" id="close-report-btn" aria-label="关闭战报">×</button>
+          </div>
+
+          <div class="poster-preview-wrap">
+            <canvas id="report-canvas" width="1080" height="1920"></canvas>
+          </div>
+
+          <div class="report-actions">
+            <button type="button" class="btn-gold-outline" id="cycle-quote-btn">换一句金句</button>
+            <button type="button" class="btn-gold-primary" id="download-report-btn">保存高清战报</button>
+          </div>
+          <p class="report-tip">9:16 高清黑金竖版海报 · 适合发朋友圈 / 抖音</p>
+        </div>
+      </div>
+
+      <!-- ===================== 模态框 2: 隐藏崇拜暗门 ===================== -->
+      <div class="modal-backdrop secret-backdrop" id="secret-modal" role="dialog" aria-modal="true" aria-label="小庄哥专属秘密补给站" hidden>
+        <div class="secret-stardust" id="secret-stardust" aria-hidden="true"></div>
+        <div class="modal-sheet secret-sheet">
+          <button type="button" class="modal-close-btn secret-close-btn" id="close-secret-btn" aria-label="关闭秘密补给站">×</button>
+
+          <div class="avatar-halo-wrap">
+            <div class="avatar-frame" id="secret-avatar-frame">
+              <img
+                src="./assets/avatar-zhuang.jpg"
+                alt="小庄哥"
+                class="avatar-img"
+                onload="this.parentElement.classList.add('has-photo')"
+                onerror="this.remove()"
+              />
+              <div class="avatar-fallback" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none">
+                  <circle cx="40" cy="40" r="34" fill="#0B162B" stroke="url(#avatarGold)" stroke-width="1.5" />
+                  <path d="M40 20c5.2 0 9.5 4.3 9.5 9.5S45.2 39 40 39s-9.5-4.3-9.5-9.5S34.8 20 40 20Z" fill="#D8B36A" fill-opacity="0.28" stroke="#F3DC9B" stroke-width="1.5" />
+                  <path d="M23 59.5c2.8-8.8 9.2-13.5 17-13.5s14.2 4.7 17 13.5" stroke="#F3DC9B" stroke-width="1.5" stroke-linecap="round" />
+                  <text x="40" y="69" text-anchor="middle" fill="#D8B36A" font-size="7" letter-spacing="2" font-family="serif">ZHUANG</text>
+                  <defs>
+                    <linearGradient id="avatarGold" x1="8" y1="8" x2="72" y2="72">
+                      <stop offset="0%" stop-color="#F3DC9B" />
+                      <stop offset="100%" stop-color="#A8823A" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <p class="secret-kicker">SECRET SUPPLY STATION</p>
+          <h2 class="secret-title">小庄哥专属秘密补给站</h2>
+
+          <div class="praise-card" id="praise-card">
+            <span class="praise-tag" id="praise-tag">第一眼偏爱</span>
+            <p class="praise-text" id="praise-text">
+              小庄哥今天也超帅气，穿正装稳重、私下里松弛又迷人，怎么看我都好喜欢你。
+            </p>
+          </div>
+
+          <button type="button" class="btn-gold-primary secret-praise-btn" id="next-praise-btn">
+            <span>再夸一句</span>
+          </button>
+
+          <p class="secret-signoff">嘴上不许说“一般”，知道你心里很喜欢 💛</p>
+
+          <div class="secret-preview-row">
+            <div class="secret-preview-copy">
+              <span class="secret-preview-title">预览深夜彩蛋</span>
+              <span class="secret-preview-desc">01:30–05:30 信号区缩圈提醒</span>
+            </div>
+            <label class="gold-switch">
+              <input type="checkbox" id="preview-late-toggle" />
+              <span class="gold-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 轻提示 Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=14"></script>
+</body>
+</html>

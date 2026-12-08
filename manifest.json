@@ -1,0 +1,26 @@
+{
+  "name": "庄 · 版图",
+  "short_name": "庄·版图",
+  "description": "小庄哥专属高定差旅、商业版图与招财行记",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#070D19",
+  "background_color": "#070D19",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./assets/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-zhuang.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

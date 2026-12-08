@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="avatarBg" cx="50%" cy="32%" r="74%">
+      <stop offset="0%" stop-color="#1A2F58"/>
+      <stop offset="56%" stop-color="#0C172E"/>
+      <stop offset="100%" stop-color="#050A14"/>
+    </radialGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0C4"/>
+      <stop offset="45%" stop-color="#DFB864"/>
+      <stop offset="100%" stop-color="#9A7228"/>
+    </linearGradient>
+    <linearGradient id="suitBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222630"/>
+      <stop offset="55%" stop-color="#14171F"/>
+      <stop offset="100%" stop-color="#0B0D13"/>
+    </linearGradient>
+    <linearGradient id="velvetLapel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#191C24"/>
+      <stop offset="100%" stop-color="#06070A"/>
+    </linearGradient>
+    <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE7D6"/>
+      <stop offset="65%" stop-color="#FAD4BC"/>
+      <stop offset="100%" stop-color="#EBBCA0"/>
+    </linearGradient>
+    <linearGradient id="tieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C8EA8"/>
+      <stop offset="50%" stop-color="#5B6B84"/>
+      <stop offset="100%" stop-color="#3C475C"/>
+    </linearGradient>
+    <pattern id="blueStripe" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#E8F1FC"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#B6CFEB" stroke-width="2"/>
+    </pattern>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020610" flood-opacity="0.58"/>
+    </filter>
+    <clipPath id="circleClip">
+      <circle cx="256" cy="256" r="244"/>
+    </clipPath>
+  </defs>
+
+  <!-- 午夜深蓝圆底 + 流沙金光环 -->
+  <circle cx="256" cy="256" r="250" fill="url(#avatarBg)"/>
+  <circle cx="256" cy="256" r="244" fill="none" stroke="url(#goldAccent)" stroke-width="5" opacity="0.88"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#F3DC9B" stroke-width="1" opacity="0.25"/>
+
+  <g clip-path="url(#circleClip)">
+    <!-- 背景柔和金线与微星 -->
+    <path d="M 28 345 Q 256 175 492 292" fill="none" stroke="#E6C374" stroke-width="1.4" stroke-dasharray="5 7" opacity="0.24"/>
+    <circle cx="94" cy="116" r="2.5" fill="#F3DC9B" opacity="0.65"/>
+    <circle cx="418" cy="112" r="3" fill="#F3DC9B" opacity="0.55"/>
+    <circle cx="390" cy="156" r="1.8" fill="#FFF0C4" opacity="0.7"/>
+
+    <g filter="url(#softShadow)">
+      <!-- 宽厚沉稳的黑色西装身形（带圆润福气微轮廓） -->
+      <path d="M 88 512
+               C 84 410, 118 342, 178 322
+               L 334 322
+               C 394 342, 428 410, 424 512 Z"
+            fill="url(#suitBody)" stroke="#2C3240" stroke-width="2"/>
+
+      <!-- 浅蓝细条纹商务衬衣前襟 -->
+      <path d="M 204 316 L 308 316 L 296 480 C 270 492, 242 492, 216 480 Z" fill="url(#blueStripe)"/>
+
+      <!-- 衬衣领口 -->
+      <path d="M 210 314 L 256 356 L 222 360 Z" fill="#F0F6FE" stroke="#BACCE4" stroke-width="1.3"/>
+      <path d="M 302 314 L 256 356 L 290 360 Z" fill="#F0F6FE" stroke="#BACCE4" stroke-width="1.3"/>
+
+      <!-- 灰蓝质感商务领带 -->
+      <polygon points="244,344 268,344 263,366 249,366" fill="#4E5E78" stroke="#364154" stroke-width="1"/>
+      <polygon points="249,366 263,366 276,478 256,496 236,478" fill="url(#tieGrad)"/>
+      <!-- 领带柔和斜纹光泽 -->
+      <path d="M 248 394 L 266 382 M 244 426 L 270 410 M 240 458 L 273 438" stroke="#9EB0CA" stroke-width="1.4" opacity="0.35"/>
+
+      <!-- 黑色丝绒青果/翻领（还原照片里的经典黑丝绒翻领！） -->
+      <path d="M 192 318 C 194 374, 218 424, 248 476 L 216 482 C 180 426, 162 372, 170 330 Z"
+            fill="url(#velvetLapel)" stroke="#383E4C" stroke-width="1.2"/>
+      <path d="M 320 318 C 318 374, 294 424, 264 476 L 296 482 C 332 426, 350 372, 342 330 Z"
+            fill="url(#velvetLapel)" stroke="#383E4C" stroke-width="1.2"/>
+
+      <!-- 左翻领精致圆形金属胸针（还原照片细节！） -->
+      <circle cx="318" cy="396" r="10.5" fill="#E6ECF5" stroke="url(#goldAccent)" stroke-width="2"/>
+      <circle cx="318" cy="396" r="5" fill="#1C2A44"/>
+
+      <!-- 圆润扎实的脖子 -->
+      <rect x="224" y="284" width="64" height="46" rx="22" fill="#ECC0A5"/>
+
+      <!-- 双耳 -->
+      <ellipse cx="164" cy="224" rx="15" ry="21" fill="#F4CBB2"/>
+      <ellipse cx="348" cy="224" rx="15" ry="21" fill="#F4CBB2"/>
+
+      <!-- 饱满白净、有福气的圆润脸型（还原高额头与柔和下颌线） -->
+      <path d="M 168 202
+               C 168 128, 204 100, 256 100
+               C 308 100, 344 128, 344 202
+               C 344 272, 312 314, 256 314
+               C 200 314, 168 272, 168 202 Z"
+            fill="url(#skinTone)"/>
+
+      <!-- 柔和健康肤色红晕 -->
+      <ellipse cx="198" cy="248" rx="16" ry="8.5" fill="#E68A74" opacity="0.2"/>
+      <ellipse cx="314" cy="248" rx="16" ry="8.5" fill="#E68A74" opacity="0.2"/>
+
+      <!-- 两侧利落剃短鬓角 -->
+      <path d="M 164 206 C 160 176, 166 146, 178 128 L 188 142 C 178 160, 175 182, 174 206 Z" fill="#181C24"/>
+      <path d="M 348 206 C 352 176, 346 146, 334 128 L 324 142 C 334 160, 337 182, 338 206 Z" fill="#181C24"/>
+
+      <!-- 标志性头顶精致蓬松微卷短发（还原照片最有辨识度的卷发纹理！） -->
+      <g fill="#161A22">
+        <path d="M 176 138
+                 C 172 106, 198 84, 232 82
+                 C 256 76, 286 78, 310 90
+                 C 334 102, 344 122, 336 144
+                 C 324 128, 304 118, 282 115
+                 C 256 112, 224 114, 202 122
+                 C 190 126, 182 132, 176 138 Z"/>
+        <!-- 头顶自然卷发弧度团簇 -->
+        <circle cx="204" cy="108" r="17"/>
+        <circle cx="230" cy="96" r="19"/>
+        <circle cx="258" cy="92" r="20"/>
+        <circle cx="286" cy="96" r="19"/>
+        <circle cx="312" cy="110" r="17"/>
+        <circle cx="192" cy="122" r="13"/>
+        <circle cx="324" cy="124" r="13"/>
+      </g>
+      <!-- 卷发细腻发丝高光 -->
+      <g fill="none" stroke="#48536B" stroke-width="2.6" stroke-linecap="round" opacity="0.72">
+        <path d="M 200 104 Q 210 92 222 100"/>
+        <path d="M 228 92 Q 242 82 254 92"/>
+        <path d="M 260 88 Q 274 80 286 90"/>
+        <path d="M 290 94 Q 304 88 312 100"/>
+        <path d="M 218 110 Q 230 102 242 108"/>
+        <path d="M 272 108 Q 284 100 296 108"/>
+      </g>
+
+      <!-- 眉毛（温和沉稳） -->
+      <path d="M 196 192 Q 216 186 236 192" fill="none" stroke="#222733" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M 276 192 Q 296 186 316 192" fill="none" stroke="#222733" stroke-width="5.5" stroke-linecap="round"/>
+
+      <!-- 眼睛（从容有神、带笑意） -->
+      <ellipse cx="216" cy="214" rx="7.5" ry="6.8" fill="#1A1F2B"/>
+      <circle cx="218.5" cy="211.8" r="2.4" fill="#FFFFFF"/>
+      <ellipse cx="296" cy="214" rx="7.5" ry="6.8" fill="#1A1F2B"/>
+      <circle cx="298.5" cy="211.8" r="2.4" fill="#FFFFFF"/>
+
+      <!-- 标志性黑眉框 + 细金属下半框商务眼镜（高度还原照片！） -->
+      <!-- 镜片微反光底 -->
+      <rect x="182" y="196" width="66" height="44" rx="13" fill="rgba(255,255,255,0.1)"/>
+      <rect x="264" y="196" width="66" height="44" rx="13" fill="rgba(255,255,255,0.1)"/>
+      <!-- 细金属全框打底 -->
+      <rect x="182" y="196" width="66" height="44" rx="13" fill="none" stroke="#BFC8D8" stroke-width="2.4"/>
+      <rect x="264" y="196" width="66" height="44" rx="13" fill="none" stroke="#BFC8D8" stroke-width="2.4"/>
+      <!-- 经典黑色粗眉框上缘 -->
+      <path d="M 181 210 L 182 204 C 183 197, 190 194, 198 194 L 236 194 C 244 194, 248 198, 249 205"
+            fill="none" stroke="#151821" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M 263 205 C 264 198, 268 194, 276 194 L 314 194 C 322 194, 329 197, 330 204 L 331 210"
+            fill="none" stroke="#151821" stroke-width="5.2" stroke-linecap="round"/>
+      <!-- 鼻梁金属桥与黑镜腿 -->
+      <path d="M 248 210 Q 256 205 264 210" fill="none" stroke="#BFC8D8" stroke-width="2.8"/>
+      <line x1="166" y1="205" x2="182" y2="206" stroke="#151821" stroke-width="4.2" stroke-linecap="round"/>
+      <line x1="330" y1="206" x2="346" y2="205" stroke="#151821" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- 镜片斜高光 -->
+      <line x1="192" y1="206" x2="204" y2="218" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.48"/>
+      <line x1="274" y1="206" x2="286" y2="218" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.48"/>
+
+      <!-- 鼻梁与柔和从容的老板微笑 -->
+      <path d="M 255 224 Q 260 238 253 245" fill="none" stroke="#D19D80" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M 234 268 Q 256 281 278 267" fill="none" stroke="#A65E52" stroke-width="4.2" stroke-linecap="round"/>
+      <!-- 柔和下唇影 -->
+      <path d="M 246 279 Q 256 283 266 279" fill="none" stroke="#D69C86" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- 腕间精致钢带机械腕表细节 -->
+      <rect x="116" y="458" width="40" height="22" rx="6" fill="#CBD4E3" stroke="#6E7B91" stroke-width="1.5"/>
+      <rect x="125" y="462" width="22" height="14" rx="3" fill="#0B162C" stroke="url(#goldAccent)" stroke-width="1.2"/>
+    </g>
+
+    <!-- 右下角和平精英小彩蛋：精致迷你流沙金空投补给箱 -->
+    <g transform="translate(344, 378) rotate(-7)" filter="url(#softShadow)">
+      <rect x="0" y="16" width="82" height="66" rx="10" fill="#14294D" stroke="url(#goldAccent)" stroke-width="3.5"/>
+      <path d="M -4 18 C -4 10, 4 6, 12 6 L 70 6 C 78 6, 86 10, 86 18 L 86 30 L -4 30 Z"
+            fill="#8F262C" stroke="url(#goldAccent)" stroke-width="3"/>
+      <rect x="34" y="6" width="14" height="76" fill="url(#goldAccent)"/>
+      <rect x="0" y="44" width="82" height="12" fill="url(#goldAccent)"/>
+      <rect x="30" y="39" width="22" height="22" rx="5" fill="#0A1428" stroke="#FFF0C4" stroke-width="2.5"/>
+      <circle cx="41" cy="50" r="4" fill="#F3DC9B"/>
+    </g>
+  </g>
+</svg>
